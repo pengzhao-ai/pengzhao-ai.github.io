@@ -348,21 +348,37 @@ export async function main() {
     check(toolbox.includes('https://github.com/pengzhao-ai/camsim'), 'toolbox page is missing the camsim source link');
     check(toolbox.includes('https://pypi.org/project/camsim/'), 'toolbox page is missing the camsim PyPI link');
     check(toolbox.includes('camsim — Camera Sensor &amp; ISP Simulation'), 'toolbox page is missing the camsim entry');
+    // Owner update (2026-11-03): cnn-classifier, the AI-category training
+    // toolkit, enters second on the home page with its PyPI release linked.
+    check(
+      toolbox.includes('https://pengzhao-ai.github.io/cnn-classifier/'),
+      'toolbox page is missing the cnn-classifier write-up link'
+    );
+    check(
+      toolbox.includes('https://github.com/pengzhao-ai/cnn-classifier'),
+      'toolbox page is missing the cnn-classifier source link'
+    );
+    check(
+      toolbox.includes('https://pypi.org/project/cnn-classifier-toolkit/'),
+      'toolbox page is missing the cnn-classifier PyPI link'
+    );
+    check(
+      toolbox.includes('cnn-classifier — Config-Driven CNN Training'),
+      'toolbox page is missing the cnn-classifier entry'
+    );
     for (const problem of toolboxLinkProblems(toolbox)) check(false, problem);
   }
   check(home.includes('/toolbox'), 'home page does not link to /toolbox');
 
   // The home toolbox panel highlights the featured entries — thumbnails, links,
-  // and no leftover "coming soon" copy now that entries exist. All three
-  // projects are featured (owner decision, 2026-10-30), camsim leading.
+  // and no leftover "coming soon" copy now that entries exist. All four
+  // projects are featured (owner decisions, 2026-10-30 and 2026-11-03),
+  // camsim leading and cnn-classifier second.
   const homeTiles = home
     .split('<li')
     .slice(1)
     .filter((chunk) => chunk.includes('data-toolbox-entry="'));
-  check(
-    homeTiles.length >= 3,
-    `home page highlights ${homeTiles.length} featured toolbox entries (expected all three)`
-  );
+  check(homeTiles.length >= 4, `home page highlights ${homeTiles.length} featured toolbox entries (expected all four)`);
   check(
     homeTiles.every((tile) => /<img\b/.test(tile)),
     'a home featured toolbox entry has no thumbnail'
@@ -380,10 +396,22 @@ export async function main() {
     'the home featured toolbox entry does not serve the camsim thumbnail'
   );
   check(
+    /cnn-classifier[^"']*\.(webp|avif|png|jpe?g)/.test(home),
+    'the home featured toolbox entry does not serve the cnn-classifier thumbnail'
+  );
+  check(
     home.includes('https://pengzhao-ai.github.io/camsim/'),
     'home page is missing the camsim featured toolbox entry'
   );
   check(home.includes('https://pypi.org/project/camsim/'), 'home page is missing the camsim PyPI link');
+  check(
+    home.includes('https://pengzhao-ai.github.io/cnn-classifier/'),
+    'home page is missing the cnn-classifier featured toolbox entry'
+  );
+  check(
+    home.includes('https://pypi.org/project/cnn-classifier-toolkit/'),
+    'home page is missing the cnn-classifier PyPI link'
+  );
   check(
     home.includes('https://pengzhao-ai.github.io/SFR_Slanted/'),
     'home page is missing the SFR_Slanted featured toolbox entry'

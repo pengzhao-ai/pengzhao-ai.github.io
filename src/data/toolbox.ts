@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 
 import camsimThumb from '~/assets/images/toolbox/camsim.webp';
+import cnnClassifierThumb from '~/assets/images/toolbox/cnn-classifier.webp';
 import smartDetThumb from '~/assets/images/toolbox/webcam-smartdet.webp';
 import slantedEdgeThumb from '~/assets/images/toolbox/sfr-slanted.webp';
 
@@ -47,7 +48,11 @@ export interface ToolboxEntry {
 
 export const TOOLBOX_CATEGORIES: ToolboxCategory[] = [
   { id: 'optics', label: 'Optics', blurb: 'Design, simulation, and metrology tools for optical systems.' },
-  { id: 'ai', label: 'AI', blurb: 'Imaging pipelines and edge inference where models meet hardware.' },
+  {
+    id: 'ai',
+    label: 'AI',
+    blurb: 'Imaging pipelines, model training, and edge inference where models meet hardware.',
+  },
 ];
 
 export const TOOLBOX: ToolboxEntry[] = [
@@ -63,6 +68,20 @@ export const TOOLBOX: ToolboxEntry[] = [
       'Four panels of the same ColorChecker scene through camsim: a RAW CFA mosaic, the demosaiced colour image, the colour-corrected image, and the final tone-mapped output.',
     category: 'optics',
     stack: ['Python', 'NumPy', 'SciPy', 'colour-science'],
+    featured: true,
+  },
+  {
+    title: 'cnn-classifier — Config-Driven CNN Training',
+    summary:
+      'A config-driven PyTorch toolkit that takes any image/label dataset from typed YAML to a trained, evaluated, and reported classifier — dataset adapters with leakage checks, a model registry, a headless trainer with callbacks/AMP/EMA/checkpointing, calibration and bootstrap evaluation, training diagnostics, and self-contained reports. Exercised end-to-end on CIFAR-10 with a residual CNN and ResNet-18 transfer, and published on PyPI as cnn-classifier-toolkit, it is reusable infrastructure for the next classification project.',
+    href: 'https://github.com/pengzhao-ai/cnn-classifier',
+    showcase: 'https://pengzhao-ai.github.io/cnn-classifier/',
+    pypi: 'https://pypi.org/project/cnn-classifier-toolkit/',
+    image: cnnClassifierThumb,
+    imageAlt:
+      'A framework diagram for cnn-classifier: typed YAML flows through data adapters, a model registry, trainer and callbacks, evaluation and diagnostics, to a report, with every stage writing a self-describing run directory; below, CIFAR-10 train/validation accuracy curves and a row-normalized 10-class confusion matrix.',
+    category: 'ai',
+    stack: ['Python', 'PyTorch', 'torchvision', 'Pydantic'],
     featured: true,
   },
   {
